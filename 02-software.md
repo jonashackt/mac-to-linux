@@ -862,6 +862,37 @@ Repeat this process on each Syncthing instance, adding the other device's Tailsc
 If you're using the Android Syncthing Fork App, use the Web UI to configure this Advanced Option (see next paragraph).
 
 
+#### Tailscale integration into GNOME Quick Settings
+
+Coming from macOS, I missed having a convenient way to control
+Tailscale directly from the desktop.
+
+The [Tailscale QS GNOME extension](https://extensions.gnome.org/extension/9193/tailscale-qs/)
+provides native integration into GNOME Quick Settings, including:
+
+- Connect and disconnect Tailscale
+- View connected devices
+- Select exit nodes
+- Check connection status
+
+Install **Tailscale QS** via the GNOME Extension Manager.
+
+To allow your current user to control Tailscale without sudo,
+configure the Tailscale operator:
+
+```bash
+sudo tailscale set --operator=$USER
+```
+
+This is especially useful when travelling and connecting to public
+Wi-Fi networks with captive portals (e.g. Deutsche Bahn's WIFIonICE),
+where Tailscale may interfere with the login process.
+
+Simply disconnect Tailscale via Quick Settings, complete the Wi-Fi
+login and reconnect Tailscale afterwards.
+
+Much better than opening a terminal every time!
+
 
 ### Add your Android phone (e.g. on CalyxOS) to the Syncthing devices
 
